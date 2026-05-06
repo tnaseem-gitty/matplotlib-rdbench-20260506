@@ -836,14 +836,62 @@ class Grouper:
         The iterator is invalid if interleaved with calls to join().
         """
         self.clean()
+class PicklableGrouper(Grouper):
+    """
+    A disjoint-set data structure that can be pickled.
+
+    This class is similar to Grouper but uses strong references instead of weak references.
+    """
+
+    def __init__(self, init=()):
+        self._mapping = {_StrongRef(x): [_StrongRef(x)] for x in init}
+
+    def __contains__(self, item):
+        return _StrongRef(item) in self._mapping
+
+    def clean(self):
+        """No need to clean strong references."""
+        pass
+
+    def join(self, a, *args):
+        """
+        Join given arguments into the same set.  Accepts one or more arguments.
+        """
+        mapping = self._mapping
+        set_a = mapping.setdefault(_StrongRef(a), [_StrongRef(a)])
+
+        for arg in args:
+            set_b = mapping.get(_StrongRef(arg), [_StrongRef(arg)])
+            if set_b is not set_a:
+                if len(set_b) > len(set_a):
+                    set_a, set_b = set_b, set_a
+                set_a.extend(set_b)
+                for elem in set_b:
+                    mapping[elem] = set_a
+
+    def joined(self, a, b):
+        """Return whether *a* and *b* are members of the same set."""
+        return (self._mapping.get(_StrongRef(a), object())
+                is self._mapping.get(_StrongRef(b)))
+
+    def remove(self, a):
+        set_a = self._mapping.pop(_StrongRef(a), None)
+        if set_a:
+            set_a.remove(_StrongRef(a))
+
+    def __iter__(self):
+        """
+        Iterate over each of the disjoint sets as a list.
+
+        The iterator is invalid if interleaved with calls to join().
+        """
         unique_groups = {id(group): group for group in self._mapping.values()}
         for group in unique_groups.values():
             yield [x() for x in group]
 
     def get_siblings(self, a):
         """Return all of the items joined with *a*, including itself."""
-        self.clean()
-        siblings = self._mapping.get(weakref.ref(a), [weakref.ref(a)])
+        siblings = self._mapping.get(_StrongRef(a), [_StrongRef(a)])
         return [x() for x in siblings]
 
 

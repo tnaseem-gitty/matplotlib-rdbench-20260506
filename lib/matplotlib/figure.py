@@ -186,7 +186,7 @@ class FigureBase(Artist):
         # groupers to keep track of x and y labels we want to align.
         # see self.align_xlabels and self.align_ylabels and
         # axis._get_tick_boxes_siblings
-        self._align_label_groups = {"x": cbook.Grouper(), "y": cbook.Grouper()}
+        self._align_label_groups = {"x": cbook.PicklableGrouper(), "y": cbook.PicklableGrouper()}
 
         self.figure = self
         self._localaxes = []  # track all axes
