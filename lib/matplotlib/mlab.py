@@ -424,11 +424,14 @@ def _spectral_helper(x, y=None, NFFT=None, Fs=None, detrend_func=None,
             result /= Fs
             # Scale the spectrum by the norm of the window to compensate for
             # windowing loss; see Bendat & Piersol Sec 11.5.2.
+            print("Before window correction (scale_by_freq=True):", result)
             result /= (np.abs(window)**2).sum()
+            print("After window correction (scale_by_freq=True):", result)
         else:
             # In this case, preserve power in the segment, not amplitude
-            result /= np.abs(window).sum()**2
-
+            print("Before window correction (scale_by_freq=False):", result)
+            result /= window.sum()**2
+            print("After window correction (scale_by_freq=False):", result)
     t = np.arange(NFFT/2, len(x) - NFFT/2 + 1, NFFT - noverlap)/Fs
 
     if sides == 'twosided':
