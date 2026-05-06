@@ -902,3 +902,20 @@ def test_annotate_offset_fontsize():
     points_coords, fontsize_coords = [ann.get_window_extent() for ann in anns]
     fig.canvas.draw()
     assert str(points_coords) == str(fontsize_coords)
+
+def test_text_antialiasing():
+    fig, ax = plt.subplots()
+    t = ax.text(0.5, 0.5, "Test", fontsize=12)
+
+    # Check default value
+    assert t._antialiased == True
+
+    # Test setting antialiased to False
+    t._antialiased = False
+    assert t._antialiased == False
+
+    # Test setting antialiased back to True
+    t._antialiased = True
+    assert t._antialiased == True
+
+    fig.canvas.draw()
