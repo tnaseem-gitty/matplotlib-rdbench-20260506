@@ -137,11 +137,9 @@ def test_double_register_builtin_cmap():
             mpl.colormaps[name], name=name, force=True
         )
     with pytest.raises(ValueError, match='A colormap named "viridis"'):
-        with pytest.warns(mpl.MatplotlibDeprecationWarning):
-            cm.register_cmap(name, mpl.colormaps[name])
-    with pytest.warns(UserWarning):
-        # TODO is warning more than once!
-        cm.register_cmap(name, mpl.colormaps[name], override_builtin=True)
+        matplotlib.colormaps.register(mpl.colormaps[name], name=name)
+    with pytest.raises(ValueError, match=f"Re-registering the builtin cmap {name!r} is not allowed."):
+        matplotlib.colormaps.register(mpl.colormaps[name], name=name, force=True)
 
 
 def test_unregister_builtin_cmap():
