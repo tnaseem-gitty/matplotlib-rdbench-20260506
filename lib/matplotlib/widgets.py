@@ -1873,6 +1873,7 @@ class _SelectorWidget(AxesWidget):
             self.canvas.blit(self.ax.bbox)
         else:
             self.canvas.draw_idle()
+        self._update_axes_limits()
         return False
 
     def _get_data(self, event):
@@ -2154,6 +2155,15 @@ class SpanSelector(_SelectorWidget):
             self.artists[0] = self._rect
         else:
             self.artists.append(self._rect)
+        self._update_axes_limits()
+
+    def _update_axes_limits(self):
+        if self.direction == 'horizontal':
+            xmin, xmax = self.ax.get_xlim()
+            self.ax.set_xlim(xmin, xmax)
+        else:
+            ymin, ymax = self.ax.get_ylim()
+            self.ax.set_ylim(ymin, ymax)
 
     def _setup_edge_handle(self, props):
         self._edge_handles = ToolLineHandles(self.ax, self.extents,
