@@ -281,4 +281,23 @@ def test_dynamic_norm():
 
 def test_vertexselector():
     line, = plt.plot([0, 1], picker=True)
-    pickle.loads(pickle.dumps(VertexSelector(line)))
+    vs = VertexSelector(line)
+    assert pickle.loads(pickle.dumps(vs)).artist == line
+
+
+def test_pickle_draggable_legend():
+    fig, ax = plt.subplots()
+    ax.plot([1, 2, 3], label='test')
+    legend = ax.legend()
+    legend.set_draggable(True)
+    
+    # Pickle and unpickle the figure
+    pickled = pickle.dumps(fig)
+    unpickled_fig = pickle.loads(pickled)
+    
+    # Check if the legend is still draggable after unpickling
+    unpickled_legend = unpickled_fig.axes[0].get_legend()
+    assert unpickled_legend._draggable is not None, "Legend is not draggable after unpickling"
+    
+    plt.close(fig)
+    plt.close(unpickled_fig)

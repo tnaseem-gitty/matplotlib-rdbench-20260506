@@ -1,0 +1,29 @@
+This issue appears to be resolved in the latest version of Matplotlib (3.8.0.dev441+g430fb1db88).
+
+We have added a new test case `test_pickle_draggable_legend` in `test_pickle.py` to ensure that figures with draggable legends can be successfully pickled and unpickled. The test passes in the current version, indicating that the reported bug has been fixed.
+
+Steps to verify:
+1. Update to the latest version of Matplotlib
+2. Run the following code:
+
+```python
+import matplotlib.pyplot as plt
+import pickle
+
+fig, ax = plt.subplots()
+ax.plot([1, 2, 3], label='test')
+legend = ax.legend()
+legend.set_draggable(True)
+
+# Pickle and unpickle the figure
+pickled = pickle.dumps(fig)
+unpickled_fig = pickle.loads(pickled)
+
+# Check if the legend is still draggable after unpickling
+unpickled_legend = unpickled_fig.axes[0].get_legend()
+assert unpickled_legend._draggable is not None, "Legend is not draggable after unpickling"
+
+print("Pickling and unpickling successful!")
+```
+
+If you're still experiencing this issue with the latest version of Matplotlib, please let us know, and provide details about your environment (OS, Python version, Matplotlib version, etc.).
