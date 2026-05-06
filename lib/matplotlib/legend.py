@@ -47,6 +47,7 @@ from matplotlib.offsetbox import (
 )
 from matplotlib.container import ErrorbarContainer, BarContainer, StemContainer
 from . import legend_handler
+# Remove this line: from matplotlib.figure import FigureBase
 
 
 class DraggableLegend(DraggableOffsetBox):
@@ -433,12 +434,11 @@ class Legend(Artist):
         if isinstance(parent, Axes):
             self.isaxes = True
             self.axes = parent
-            self.set_figure(parent.figure)
-        elif isinstance(parent, Figure):
+        if hasattr(parent, 'figure'):
             self.isaxes = False
-            self.set_figure(parent)
+            self.set_figure(parent.figure)
         else:
-            raise TypeError("Legend needs either Axes or Figure as parent")
+            raise TypeError("Legend needs either Axes or a Figure-like object as parent")
         self.parent = parent
 
         self._loc_used_default = loc is None
