@@ -943,11 +943,23 @@ class ContourSet(ContourLabeler, mcoll.Collection):
     alpha = property(lambda self: self.get_alpha())
     linestyles = property(lambda self: self._orig_linestyles)
 
+    def set_paths(self, paths):
+        """
+        Set the paths of the contour set.
+
+        Parameters
+        ----------
+        paths : list of Path
+            The new paths for the contour set.
+        """
+        self._paths = paths
+
     @_api.deprecated("3.8")
-    @property
     def collections(self):
         # On access, make oneself invisible and instead add the old-style collections
         # (one PathCollection per level).  We do not try to further split contours into
+        # connected components as we already lost track of what pairs of contours need
+        # to be considered as single units to draw filled regions with holes.
         # connected components as we already lost track of what pairs of contours need
         # to be considered as single units to draw filled regions with holes.
         if not hasattr(self, "_old_style_split_collections"):
