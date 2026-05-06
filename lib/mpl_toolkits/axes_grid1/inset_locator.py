@@ -70,10 +70,15 @@ class AnchoredLocatorBase(AnchoredOffsetbox):
 
     def __call__(self, ax, renderer):
         self.axes = ax
+        # Check if the axes has an associated figure
+        # This check helps prevent AttributeError when accessing figure properties
+        # in case the figure has been closed or not properly initialized
+        if self.axes.figure is None:
+            raise ValueError("The axes does not have an associated figure. This might happen if the figure has been closed.")
         bbox = self.get_window_extent(renderer)
         px, py = self.get_offset(bbox.width, bbox.height, 0, 0, renderer)
         bbox_canvas = Bbox.from_bounds(px, py, bbox.width, bbox.height)
-        tr = ax.figure.transSubfigure.inverted()
+        tr = self.axes.figure.transSubfigure.inverted()
         return TransformedBbox(bbox_canvas, tr)
 
 
@@ -317,6 +322,10 @@ def inset_axes(parent_axes, width, height, loc='upper right',
     *parent_axes.bbox*) is transformed by the bbox_transform (the default
     is Identity transform) and then interpreted as points in the pixel
     coordinate (which is dpi dependent).
+
+    It's important to ensure that the parent figure is not closed before
+    creating or manipulating inset axes. Attempting to create or modify
+    inset axes on a closed figure may result in unexpected behavior or errors.
 
     Thus, following three calls are identical and creates an inset axes
     with respect to the *parent_axes*::

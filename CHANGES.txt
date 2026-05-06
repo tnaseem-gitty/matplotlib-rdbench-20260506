@@ -1,0 +1,12 @@
+Changes to address issue with inset axes and closed figures:
+
+1. Added error handling in AnchoredLocatorBase.__call__ method:
+   - Check if the axes has an associated figure before accessing it.
+   - Raise a ValueError with a descriptive message if the figure is None.
+
+2. Updated docstring for inset_axes function:
+   - Added a note warning users about potential issues when working with closed figures.
+
+These changes aim to prevent AttributeError when accessing figure properties
+in case the figure has been closed or not properly initialized, and to provide
+better guidance to users working with inset axes.
