@@ -1,10 +1,12 @@
-"""
-A collection of utility functions and classes.  Originally, many
-(but not all) were from the Python Cookbook -- hence the name cbook.
-
-This module is safe to import from anywhere within Matplotlib;
-it imports Matplotlib only at runtime.
-"""
+import collections
+import collections.abc
+import contextlib
+import functools
+import itertools
+import math
+import operator
+import os
+from pathlib import Path
 
 import collections
 import collections.abc
@@ -1746,7 +1748,7 @@ def _safe_first_finite(obj, *, skip_nonfinite=True):
         raise RuntimeError("matplotlib does not "
                            "support generators as input")
     else:
-        return next(val for val in obj if safe_isfinite(val))
+        return next((val for val in obj if safe_isfinite(val)), np.nan)
 
 
 def sanitize_sequence(data):
