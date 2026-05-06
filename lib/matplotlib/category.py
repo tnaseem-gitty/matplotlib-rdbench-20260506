@@ -44,6 +44,7 @@ class StrCategoryConverter(units.ConversionInterface):
         Returns
         -------
         float or ndarray[float]
+            If input is empty, returns an empty float array.
         """
         if unit is None:
             raise ValueError(
@@ -53,6 +54,11 @@ class StrCategoryConverter(units.ConversionInterface):
         StrCategoryConverter._validate_unit(unit)
         # dtype = object preserves numerical pass throughs
         values = np.atleast_1d(np.array(value, dtype=object))
+        
+        # Handle empty arrays
+        if values.size == 0:
+            return np.array([], dtype=float)
+        
         # pass through sequence of non binary numbers
         with _api.suppress_matplotlib_deprecation_warning():
             is_numlike = all(units.ConversionInterface.is_numlike(v)
