@@ -877,6 +877,9 @@ class Bbox(BboxBase):
         points, minpos, changed = update_path_extents(
             path, None, self._points, self._minpos, ignore)
 
+        print(f"Debug: points = {points}, minpos = {minpos}, changed = {changed}")
+        print(f"Debug: Before update: self._points = {self._points}, self._minpos = {self._minpos}")
+
         if changed:
             self.invalidate()
             if updatex:
@@ -885,6 +888,8 @@ class Bbox(BboxBase):
             if updatey:
                 self._points[:, 1] = points[:, 1]
                 self._minpos[1] = minpos[1]
+
+        print(f"Debug: After update: self._points = {self._points}, self._minpos = {self._minpos}")
 
     def update_from_data_x(self, x, ignore=None):
         """

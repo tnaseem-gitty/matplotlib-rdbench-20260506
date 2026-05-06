@@ -1,0 +1,25 @@
+Creating figure and first axis (ax1)
+Axis 1 dataLim: [ inf -inf] / 
+
+Plotting stackplot on ax1
+Debug: points = [[  0.         -22.71770833]
+ [  1.          26.585     ]], minpos = [ 1.    26.585], changed = 1
+Debug: Before update: self._points = [[ inf  inf]
+ [-inf -inf]], self._minpos = [inf inf]
+Debug: After update: self._points = [[  0.         -22.71770833]
+ [  1.          26.585     ]], self._minpos = [ 1.    26.585]
+Axis 1 dataLim: [-22.71770833  26.585     ] / 
+
+Creating twin axis (ax2)
+Axis 1 dataLim: [-22.71770833  26.585     ] / Axis 2 dataLim: [ inf -inf] / 
+
+Plotting on ax2
+Debug: points = [[ 0.       -2.983302]
+ [ 1.       -0.085014]], minpos = [ 1. inf], changed = 1
+Debug: Before update: self._points = [[ inf  inf]
+ [-inf -inf]], self._minpos = [inf inf]
+Debug: After update: self._points = [[ 0.       -2.983302]
+ [ 1.       -0.085014]], self._minpos = [ 1. inf]
+Axis 1 dataLim: [ inf -inf] / Axis 2 dataLim: [-2.983302 -0.085014] / 
+
+Script completed successfully, no errors.
