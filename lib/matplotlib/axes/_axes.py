@@ -4847,9 +4847,9 @@ default: :rc:`scatter.edgecolors`
         yscale : {'linear', 'log'}, default: 'linear'
             Use a linear or log10 scale on the vertical axis.
 
-        mincnt : int > 0, default: *None*
-            If not *None*, only display cells with more than *mincnt*
-            number of points in the cell.
+        mincnt : int > 0, default: None
+            If not None, only display cells with at least *mincnt* number of points in the cell.
+            When C is specified, it applies to the number of points in the cell, not the value of C.
 
         marginals : bool, default: *False*
             If marginals is *True*, plot the marginal density as
@@ -5014,7 +5014,7 @@ default: :rc:`scatter.edgecolors`
             if mincnt is None:
                 mincnt = 0
             accum = np.array(
-                [reduce_C_function(acc) if len(acc) > mincnt else np.nan
+                [reduce_C_function(acc) if len(acc) >= mincnt else np.nan
                  for Cs_at_i in [Cs_at_i1, Cs_at_i2]
                  for acc in Cs_at_i[1:]],  # [1:] drops out-of-range points.
                 float)
