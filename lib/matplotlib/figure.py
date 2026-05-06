@@ -987,6 +987,18 @@ default: %(va)s
         self.subfigs = []
 
         for ax in tuple(self.axes):  # Iterate over the copy.
+            # Remove artists from the axes' collections
+            for artist in ax.get_children():
+                if artist in self.artists:
+                    self.artists.remove(artist)
+                if artist in self.lines:
+                    self.lines.remove(artist)
+                if artist in self.patches:
+                    self.patches.remove(artist)
+                if artist in self.texts:
+                    self.texts.remove(artist)
+                if artist in self.images:
+                    self.images.remove(artist)
             ax.clear()
             self.delaxes(ax)  # Remove ax from self._axstack.
 

@@ -1347,6 +1347,10 @@ class _AxesBase(martist.Artist):
         for spine in self.spines.values():
             spine._clear()  # Use _clear to not clear Axis again
 
+        # Remove artists from the axes' collections
+        for artist in list(self._children):
+            artist.remove()
+
         self.ignore_existing_data_limits = True
         self.callbacks = cbook.CallbackRegistry(
             signals=["xlim_changed", "ylim_changed", "zlim_changed"])
