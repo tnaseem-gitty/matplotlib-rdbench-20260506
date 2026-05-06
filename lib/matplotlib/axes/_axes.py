@@ -6684,19 +6684,27 @@ optional.
         else:
             hist_kwargs['range'] = bin_range
 
-        density = bool(density) or bool(normed)
         if density and not stacked:
-            hist_kwargs = dict(density=density)
-
+            hist_kwargs = dict(density=density, range=bin_range)
+        else:
+            hist_kwargs = dict(range=bin_range)
+        if density and not stacked:
+            hist_kwargs = dict(density=density, range=bin_range)
+        else:
+            hist_kwargs = dict(range=bin_range)
         # List to store all the top coordinates of the histograms
         tops = []
         mlast = None
         # Loop through datasets
+        # Loop through datasets
         for i in range(nx):
+            # print("hist_kwargs:", hist_kwargs)  # Debugging line
+            m, bins = np.histogram(x[i], bins, weights=w[i], **hist_kwargs)
+            print("hist_kwargs:", hist_kwargs)  # Debugging line
+            m, bins = np.histogram(x[i], bins, weights=w[i], **hist_kwargs)
             # this will automatically overwrite bins,
             # so that each histogram uses the same bins
-            m, bins = np.histogram(x[i], bins, weights=w[i], **hist_kwargs)
-            m = m.astype(float)  # causes problems later if it's an int
+            m, bins = np.histogram(x[i], bins, weights=w[i], **hist_kwargs)            m = m.astype(float)  # causes problems later if it's an int
             if mlast is None:
                 mlast = np.zeros(len(bins)-1, m.dtype)
             if stacked:
