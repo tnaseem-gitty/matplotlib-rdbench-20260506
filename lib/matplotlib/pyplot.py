@@ -191,6 +191,17 @@ def _get_required_interactive_framework(backend_mod):
 
 _backend_mod = None
 
+def _init_backend():
+    global _backend_mod
+    backend = dict.__getitem__(rcParams, "backend")
+    if backend is rcsetup._auto_backend_sentinel:
+        current_framework = cbook._get_running_interactive_framework()
+        mapping = {'qt': 'qtagg', 'gtk3': 'gtk3agg', 'gtk4': 'gtk4agg', 'wx': 'wxagg',
+                   'tk': 'tkagg', 'macosx': 'macosx', 'headless': 'agg'}
+        backend = mapping.get(current_framework, 'agg')
+    backend_mod = importlib.import_module(cbook._backend_module_name(backend))
+    _backend_mod = backend_mod
+    return backend_mod
 
 def _get_backend_mod():
     """
@@ -198,15 +209,13 @@ def _get_backend_mod():
 
     This is currently private, but may be made public in the future.
     """
+    global _backend_mod
     if _backend_mod is None:
-        # Use __getitem__ here to avoid going through the fallback logic (which
-        # will (re)import pyplot and then call switch_backend if we need to
-        # resolve the auto sentinel)
-        switch_backend(dict.__getitem__(rcParams, "backend"))
+        _backend_mod = _init_backend()
     return _backend_mod
 
 
-def switch_backend(newbackend):
+def switch_backend(newbackend, *, close_figures=True, force=False):
     """
     Close all open figures and set the Matplotlib backend.
 
@@ -218,12 +227,20 @@ def switch_backend(newbackend):
     ----------
     newbackend : str
         The name of the backend to use.
+    close_figures : bool, optional
+        If True (default), close all open figures before switching the backend.
+        If False, keep existing figures open.
+    force : bool, optional
+        If True, allow the backend to be switched even if the current backend
+        has already been initialized. This is used to force a call to
+        `switch_backend` from `get_backend`.
     """
     global _backend_mod
     # make sure the init is pulled up so we can assign to it later
     import matplotlib.backends
-    close("all")
-
+    
+    if not force and close_figures:
+        close("all")
     if newbackend is rcsetup._auto_backend_sentinel:
         current_framework = cbook._get_running_interactive_framework()
         mapping = {'qt': 'qtagg',

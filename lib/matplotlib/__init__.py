@@ -98,6 +98,8 @@ import logging
 import os
 from pathlib import Path
 import pprint
+from matplotlib import pyplot
+
 import re
 import shutil
 import subprocess
@@ -1175,6 +1177,13 @@ def get_backend():
     --------
     matplotlib.use
     """
+    from matplotlib import pyplot as plt
+    if plt._get_backend_mod() is None:
+        backend = rcParams['backend']
+        if backend == 'auto':
+            from matplotlib import rcsetup
+            backend = rcsetup._auto_backend_sentinel
+        plt.switch_backend(backend, close_figures=False, force=True)
     return rcParams['backend']
 
 
