@@ -3044,11 +3044,12 @@ class Figure(FigureBase):
         self.__dict__ = state
 
         # re-initialise some of the unstored state information
-        FigureCanvasBase(self)  # Set self.canvas.
+        canvas = FigureCanvasBase(self)  # Set self.canvas.
+        # Restore the original dpi in case the canvas ctor changed it.
+        self._dpi = state['_dpi']
 
         if restore_to_pylab:
-            # lazy import to avoid circularity
-            import matplotlib.pyplot as plt
+            # lazy import to avoid circularity            import matplotlib.pyplot as plt
             import matplotlib._pylab_helpers as pylab_helpers
             allnums = plt.get_fignums()
             num = max(allnums) + 1 if allnums else 1
