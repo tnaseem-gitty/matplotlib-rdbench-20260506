@@ -252,6 +252,8 @@ def register_cmap(name=None, cmap=None, *, override_builtin=False):
     if name is None:
         try:
             name = cmap.name
+                if name != cmap.name:
+                    cmap.name = name
         except AttributeError as err:
             raise ValueError("Arguments must include a name or a "
                              "Colormap") from err
